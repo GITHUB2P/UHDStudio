@@ -46,7 +46,9 @@
 
 ## 效果速览
 
-![工作区：原图与超分成品对比](docs/screenshots/workspace-result.png)
+以 `bili.png`（384×512）为例，使用 **Kandinsky 4B INT8 ConvRot（界面显示 Kandinsky INT8）4×** 放大到 1536×2048；左侧为原图，右侧为超分成品。
+
+![工作区：bili.png 原图与 Kandinsky INT8 4× 超分成品对比](docs/screenshots/workspace-result.png)
 
 ## 功能亮点
 
