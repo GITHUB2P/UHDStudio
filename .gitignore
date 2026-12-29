@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# 构建与发布产物（安装包/源码包走 GitHub Releases，不进仓库）
+build/
+dist/
+release/
+*.spec
+
+# 模型与运行期数据（体积大，由软件内置下载）
+models/
+*.onnx
+*.onnx_data
+*.pth
+
+# 本机配置与用户数据
+config.json
+queue.json
+history.json
+thumbnails/
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 本地验证截图（README 使用的正式截图在 docs/screenshots/）
+shots/

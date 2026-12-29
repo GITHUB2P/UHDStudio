@@ -1,0 +1,12 @@
+# Build/runtime dependencies for VOSR2 Studio with DirectML GPU support.
+# Install instead of onnxruntime: both packages provide the `onnxruntime`
+# module and must not be installed together in the same environment.
+# The optional CUDA component is downloaded in-app at runtime, not via pip.
+numpy>=2.0
+Pillow>=11.0
+opencv-python-headless>=4.10
+requests>=2.32
+onnxruntime-directml>=1.24,<2
+customtkinter>=6.0,<7
+tkinterdnd2>=0.7,<1
+
