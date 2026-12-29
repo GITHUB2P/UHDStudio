@@ -13,29 +13,28 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from vosr2_studio import __version__  # noqa: E402
-from vosr2_studio.ui.app import VOSR2Studio  # noqa: E402
-from vosr2_studio.ui.preview import ComparePreview  # noqa: E402
+from uhd_studio import __version__  # noqa: E402
+from uhd_studio.ui.app import UHDStudio  # noqa: E402
+from uhd_studio.ui.preview import ComparePreview  # noqa: E402
 
 
 class UhdStudioNamingTests(unittest.TestCase):
     def test_version_is_1714(self) -> None:
-        self.assertEqual(__version__, "1.7.20")
+        self.assertEqual(__version__, "1.7.21")
 
     def test_build_script_and_installer_use_uhdstudio(self) -> None:
         build = (ROOT / "build.ps1").read_text(encoding="utf-8")
-        iss = (ROOT / "installer" / "VOSR2Studio.iss").read_text(encoding="utf-8")
+        iss = (ROOT / "installer" / "UHDStudio.iss").read_text(encoding="utf-8")
         vinfo = (ROOT / "tools" / "version_info.txt").read_text(encoding="utf-8")
         self.assertIn('"--name", "UHDStudio"', build)
         self.assertIn(r'$dist\UHDStudio.exe', build)
         self.assertIn('Join-Path $DistDir "UHDStudio"', build)
-        self.assertNotIn('Join-Path $DistDir "VOSR2Studio"', build)
         self.assertIn('#define MyAppExeName "UHDStudio.exe"', iss)
         self.assertIn(r"DefaultDirName={localappdata}\Programs\UHDStudio", iss)
         self.assertIn(r'Source: "..\dist\UHDStudio\*"', iss)
-        self.assertIn("OutputBaseFilename=VOSR2Studio-Setup-1.7.20", iss)
+        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.21", iss)
         self.assertIn("'OriginalFilename', 'UHDStudio.exe'", vinfo)
-        self.assertIn("'FileVersion', '1.7.20.0'", vinfo)
+        self.assertIn("'FileVersion', '1.7.21.0'", vinfo)
 
 
 class NavigationSwapTests(unittest.TestCase):
@@ -54,7 +53,7 @@ class NavigationSwapTests(unittest.TestCase):
                 self.visible = False
                 ops.append((self.name, "forget"))
 
-        app = VOSR2Studio.__new__(VOSR2Studio)
+        app = UHDStudio.__new__(UHDStudio)
         app._closing = False
         app.current_page = "workspace"
         app._host_w = 1000

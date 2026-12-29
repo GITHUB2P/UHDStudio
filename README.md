@@ -9,12 +9,12 @@
 
 ## 下载安装
 
-前往 **[Releases](https://github.com/GITHUB2P/VOSR2Studio/releases/latest)** 下载最新版本（当前 **v1.7.20**）：
+前往 **[Releases](https://github.com/GITHUB2P/UHDStudio/releases/latest)** 下载最新版本（当前 **v1.7.21**）：
 
 | 文件 | 说明 |
 |---|---|
-| `VOSR2Studio-Setup-1.7.20.exe` | Windows x64 安装包（推荐），按向导安装 |
-| `VOSR2Studio-1.7.20-Source.zip` | 对应版本完整源代码 |
+| `UHDStudio-Setup-1.7.21.exe` | Windows x64 安装包（推荐），按向导安装 |
+| `UHDStudio-1.7.21-Source.zip` | 对应版本完整源代码 |
 
 安装后打开桌面或开始菜单中的 **超清工坊**。首次运行请进入「模型中心」下载所需模型权重（安装包不包含模型权重）；软件内自动测速国内镜像与官方源，支持断点续传和 SHA-256 校验。
 
@@ -89,7 +89,7 @@
 
 ## 直接使用
 
-从 [GitHub Releases](https://github.com/GITHUB2P/VOSR2Studio/releases/latest) 下载安装包（同一版本也提供完整源码包）。安装后双击桌面或开始菜单的 **超清工坊** 即可。
+从 [GitHub Releases](https://github.com/GITHUB2P/UHDStudio/releases/latest) 下载安装包（同一版本也提供完整源码包）。安装后双击桌面或开始菜单的 **超清工坊** 即可。
 
 1. 首次使用进入 **模型中心**，在六款模型卡片中选择要用的模型（VOSR2 轻量版 INT4 / 标准版 INT8，轻量通用的 Real-ESRGAN / 4x-UltraSharp V2，或扩散式重建的 Kandinsky ImageSR 2.0 / INT8），点击「下载模型」。建议国内网络保持「智能加速」与 16 线程。若电脑配有 NVIDIA 显卡，还可在模型中心顶部点击「下载」安装可选的 **CUDA 加速组件**（约 1.72 GB）。Kandinsky 模型首次下载时会先自动安装独立的 PyTorch AI 运行时（约 4.4 GB），两款 Kandinsky 模型共用。
 2. 回到 **图像超分**，拖入 JPG / PNG / WebP / BMP / TIFF 图片，或点击「选择图片」。
@@ -117,7 +117,7 @@
 - **Kandinsky ImageSR 2.0**：<https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0>，固定修订版本 `8282a763d733ca85c05ec239f0b8056b8248c0bd`，MIT（VAE 来自 FLUX.1-schnell，Apache-2.0）。
 - **Kandinsky 4B INT8 ConvRot**：权重来自 <https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-INT8-ConvRot>（固定修订版本 `5e70a96166b13154cad9f773d1fc3d66a27f3946`，`Kandinsky-ImageSR-2.0-INT8-ConvRot.safetensors`，4,002,479,920 字节）；配置与 VAE 复用 <https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0>（固定修订版本 `8282a763d733ca85c05ec239f0b8056b8248c0bd`）。MIT（VAE 来自 FLUX.1-schnell，Apache-2.0）；量化推理依赖 `comfy-kitchen`（MIT）。
 
-SHA-256 硬编码在 [`registry.py`](src/vosr2_studio/registry.py) 中，与来源仓库 LFS 元数据一致；下载完成后不匹配会丢弃损坏文件并提示重试。模型完整文件保留在 `<模型目录>/<int4|int8>/<组件>/model.onnx` 与 `<模型目录>/<realesrgan|ultrasharp>/model/model.onnx`，旁边 `.verified.json` 记录校验信息。
+SHA-256 硬编码在 [`registry.py`](src/uhd_studio/registry.py) 中，与来源仓库 LFS 元数据一致；下载完成后不匹配会丢弃损坏文件并提示重试。模型完整文件保留在 `<模型目录>/<int4|int8>/<组件>/model.onnx` 与 `<模型目录>/<realesrgan|ultrasharp>/model/model.onnx`，旁边 `.verified.json` 记录校验信息。
 
 下载镜像可在「模型中心」或「设置」里选择：智能加速（默认）、国内加速 A（hf-mirror.net）、国内加速 B（hf-mirror.com）、Hugging Face 官方源。某个分段出错时会依次轮换可用镜像并保留已写字节；网络恢复后再次点击下载即从断点继续。模型完整文件保留在 `<模型目录>/<int4|int8>/<组件>/model.onnx`，旁边 `.verified.json` 记录校验信息。
 
@@ -133,9 +133,9 @@ SHA-256 硬编码在 [`registry.py`](src/vosr2_studio/registry.py) 中，与来�
 
 ## 目录与便携模式
 
-用户数据目录是 `%LOCALAPPDATA%\VOSR2Studio`（配置、记录 `history.json`、队列 `queue.json` 与 GPU 图级调度缓存 `acceleration_plan.json`）。首次安装时默认模型目录为 `D:\UHDStudio\models`，默认输出目录为 `%USERPROFILE%\Pictures\UHDStudio\OUT`；已有配置文件中的路径保持不变。可在设置里更改模型目录、输出位置（自定义或源图片同目录）与输出格式（PNG/JPG）。可选 CUDA 组件安装在软件安装目录的 `cuda_runtime`（卸载软件时会一并删除），下载缓存位于同目录的 `.cuda_download`。若想重新探测 GPU 是否支持某个图，可在退出软件后删除 `acceleration_plan.json`，下次启动会重新自动探测。
+用户数据目录是 `%LOCALAPPDATA%\UHDStudio`（配置、记录 `history.json`、队列 `queue.json` 与 GPU 图级调度缓存 `acceleration_plan.json`）。首次安装时默认模型目录为 `D:\UHDStudio\models`，默认输出目录为 `%USERPROFILE%\Pictures\UHDStudio\OUT`；已有配置文件中的路径保持不变。可在设置里更改模型目录、输出位置（自定义或源图片同目录）与输出格式（PNG/JPG）。可选 CUDA 组件安装在软件安装目录的 `cuda_runtime`（卸载软件时会一并删除），下载缓存位于同目录的 `.cuda_download`。若想重新探测 GPU 是否支持某个图，可在退出软件后删除 `acceleration_plan.json`，下次启动会重新自动探测。
 
-便携模式：运行 `UHDStudio.exe --data-dir D:\MyVOSR2Data` 可把所有配置、模型与记录放在指定目录。也可以设环境变量 `VOSR2_STUDIO_HOME`。
+便携模式：运行 `UHDStudio.exe --data-dir D:\MyUHDStudioData` 可把所有配置、模型与记录放在指定目录。也可以设环境变量 `UHDSTUDIO_HOME`。
 
 ## 命令行（可选）
 
@@ -143,31 +143,31 @@ SHA-256 硬编码在 [`registry.py`](src/vosr2_studio/registry.py) 中，与来�
 
 ```powershell
 # 下载并校验 INT4 模型（16 路并发，自动测速选路）
-python -m vosr2_studio.cli --data-dir D:\VOSR2Data download-model --precision int4 --model-dir D:\VOSR2Data\models --connections 16
+python -m uhd_studio.cli --data-dir D:\UHDStudioData download-model --precision int4 --model-dir D:\UHDStudioData\models --connections 16
 
 # 下载 Real-ESRGAN 或 4x-UltraSharp V2 模型
-python -m vosr2_studio.cli --data-dir D:\VOSR2Data download-model --precision realesrgan --model-dir D:\VOSR2Data\models --connections 16
-python -m vosr2_studio.cli --data-dir D:\VOSR2Data download-model --precision ultrasharp --model-dir D:\VOSR2Data\models --connections 16
+python -m uhd_studio.cli --data-dir D:\UHDStudioData download-model --precision realesrgan --model-dir D:\UHDStudioData\models --connections 16
+python -m uhd_studio.cli --data-dir D:\UHDStudioData download-model --precision ultrasharp --model-dir D:\UHDStudioData\models --connections 16
 
 # 4× 原生放大（可指定输出格式 jpg / png）
-python -m vosr2_studio.cli --data-dir D:\VOSR2Data upscale `
+python -m uhd_studio.cli --data-dir D:\UHDStudioData upscale `
   --input .\photo.png --output .\photo_VOSR2_4x.png `
-  --scale 4 --precision int4 --model-dir D:\VOSR2Data\models --provider auto --output-format png
+  --scale 4 --precision int4 --model-dir D:\UHDStudioData\models --provider auto --output-format png
 
 # 使用 Real-ESRGAN 2× 放大（也支持 --scale 4）
-python -m vosr2_studio.cli --data-dir D:\VOSR2Data upscale `
+python -m uhd_studio.cli --data-dir D:\UHDStudioData upscale `
   --input .\photo.png --output .\photo_RealESRGAN_2x.png `
-  --scale 2 --precision realesrgan --model-dir D:\VOSR2Data\models --provider auto
+  --scale 2 --precision realesrgan --model-dir D:\UHDStudioData\models --provider auto
 
 # 使用 4x-UltraSharp V2 3× 放大（可选 2 / 3 / 4）
-python -m vosr2_studio.cli --data-dir D:\VOSR2Data upscale `
+python -m uhd_studio.cli --data-dir D:\UHDStudioData upscale `
   --input .\screenshot.png --output .\screenshot_UltraSharpV2_3x.png `
-  --scale 3 --precision ultrasharp --model-dir D:\VOSR2Data\models --provider auto
+  --scale 3 --precision ultrasharp --model-dir D:\UHDStudioData\models --provider auto
 ```
 
 `--scale` 仅在当前模型的档位内有效：VOSR2 只接受 `4`；Real-ESRGAN 接受 `2` / `4`；4x-UltraSharp V2 接受 `2` / `3` / `4`。传入不支持的组合会直接报错并列出可选倍率。
 
-打包后的 `UHDStudio.exe` 也可以作为命令行入口：`UHDStudio.exe --cli upscale --input ... --output ... --scale 4 --precision int4 --provider auto`；由于是窗口程序，需要 JSON 进度输出时请使用源码 CLI。`python -m vosr2_studio --page models --data-dir ...` 可直接打开模型中心。
+打包后的 `UHDStudio.exe` 也可以作为命令行入口：`UHDStudio.exe --cli upscale --input ... --output ... --scale 4 --precision int4 --provider auto`；由于是窗口程序，需要 JSON 进度输出时请使用源码 CLI。`python -m uhd_studio --page models --data-dir ...` 可直接打开模型中心。
 
 ## 从源码运行与构建
 
@@ -177,7 +177,7 @@ python -m vosr2_studio.cli --data-dir D:\VOSR2Data upscale `
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:PYTHONPATH = "$PWD\src"
-.\.venv\Scripts\python.exe -m vosr2_studio
+.\.venv\Scripts\python.exe -m uhd_studio
 ```
 
 若需要 DirectML 自动加速，使用 `requirements-gpu.txt` 创建环境（不要与 CPU 版 `onnxruntime` 同时安装）：
@@ -187,7 +187,7 @@ $env:PYTHONPATH = "$PWD\src"
 powershell -ExecutionPolicy Bypass -File .\build.ps1 -Python .\.venv-gpu\Scripts\python.exe
 ```
 
-`build.ps1` 会生成图标并用 PyInstaller 生成 `dist\UHDStudio\UHDStudio.exe`（onedir，启动快，便于直接压缩分发），同时调用 `tools\package_source.py` 在 `release` 目录生成对应版本的源代码压缩包 `VOSR2Studio-<版本>-Source.zip`。每次更新发布都应让安装包与源码包成对打包。安装包可由 `installer\VOSR2Studio.iss` 用 Inno Setup 编译。
+`build.ps1` 会生成图标并用 PyInstaller 生成 `dist\UHDStudio\UHDStudio.exe`（onedir，启动快，便于直接压缩分发），同时调用 `tools\package_source.py` 在 `release` 目录生成对应版本的源代码压缩包 `UHDStudio-<版本>-Source.zip`。每次更新发布都应让安装包与源码包成对打包。安装包可由 `installer\UHDStudio.iss` 用 Inno Setup 编译。
 
 运行自动化测试：
 
@@ -201,18 +201,18 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Python .\.venv-gpu\Scripts
 
 | 路径 | 说明 |
 |---|---|
-| `src/vosr2_studio/registry.py` | 模型固定修订版本、文件大小/SHA-256、镜像与倍率定义 |
-| `src/vosr2_studio/downloader.py` | 多线路测速、16 路 Range 分片、暂停续传、重试、合并与校验 |
-| `src/vosr2_studio/export.py` | PNG/JPG 输出保存（快速 PNG、4:4:4 高质量 JPEG、透明合成白底） |
-| `src/vosr2_studio/cuda_runtime.py` | 可选 CUDA 组件目录、驱动检测、DLL 注册与动态加载 |
-| `src/vosr2_studio/cuda_downloader.py` | CUDA 组件固定版本包、镜像测速、分片续传、SHA-256 校验与原子安装 |
-| `src/vosr2_studio/inference.py` | VOSR2 分块推理与单图 GAN 分块/羽化引擎、图级 GPU 加速计划、物理核心线程、CUDA/DirectML/CPU 回退 |
-| `src/vosr2_studio/worker.py` | 常驻推理子进程（模型跨任务复用）与单任务 CLI worker |
-| `src/vosr2_studio/task_store.py` | 多任务队列持久化与中断恢复 |
-| `src/vosr2_studio/config.py` | 配置、输出目录/格式、历史记录与缩略图 |
-| `src/vosr2_studio/ui/preview.py` | 可缩放/平移的画布与纯竖线对比视图 |
-| `src/vosr2_studio/ui/queue_page.py` | 多任务队列页面与逐任务进度/操作 |
-| `src/vosr2_studio/ui/` | CustomTkinter 界面：工作区、任务队列、模型中心、记录、设置 |
+| `src/uhd_studio/registry.py` | 模型固定修订版本、文件大小/SHA-256、镜像与倍率定义 |
+| `src/uhd_studio/downloader.py` | 多线路测速、16 路 Range 分片、暂停续传、重试、合并与校验 |
+| `src/uhd_studio/export.py` | PNG/JPG 输出保存（快速 PNG、4:4:4 高质量 JPEG、透明合成白底） |
+| `src/uhd_studio/cuda_runtime.py` | 可选 CUDA 组件目录、驱动检测、DLL 注册与动态加载 |
+| `src/uhd_studio/cuda_downloader.py` | CUDA 组件固定版本包、镜像测速、分片续传、SHA-256 校验与原子安装 |
+| `src/uhd_studio/inference.py` | VOSR2 分块推理与单图 GAN 分块/羽化引擎、图级 GPU 加速计划、物理核心线程、CUDA/DirectML/CPU 回退 |
+| `src/uhd_studio/worker.py` | 常驻推理子进程（模型跨任务复用）与单任务 CLI worker |
+| `src/uhd_studio/task_store.py` | 多任务队列持久化与中断恢复 |
+| `src/uhd_studio/config.py` | 配置、输出目录/格式、历史记录与缩略图 |
+| `src/uhd_studio/ui/preview.py` | 可缩放/平移的画布与纯竖线对比视图 |
+| `src/uhd_studio/ui/queue_page.py` | 多任务队列页面与逐任务进度/操作 |
+| `src/uhd_studio/ui/` | CustomTkinter 界面：工作区、任务队列、模型中心、记录、设置 |
 | `tools/` | 图标生成、界面自动化截图/端到端验证脚本、版本资源 |
 | `tests/test_core.py`、`tests/test_features_140.py`、`tests/test_models_150.py` | 核心、v1.4.0、v1.5.0 与 v1.6.0 按模型倍率档位单元/集成测试 |
 
@@ -269,6 +269,8 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Python .\.venv-gpu\Scripts
 **v1.7.16** 对 **Kandinsky 轻量版**做画质调优：显存充足时自动启用整图 VAE 直通（不再把 1536×2048 等常见 4× 成品切成 1024 px 块再羽化拼接），消除图块拼接造成的细节发虚与塑料感；解码前临时把 4 GB DiT 权重挪到内存，解码完自动放回显存，算力与显存占用更均衡。修复无 NATTEN 环境下轻量版局部注意力边界掩码偏移的问题（图像边缘会误看窗口外的远处像素），与官方邻域注意力语义保持一致；进度条同步改为「整图 VAE 编码/解码 + 47 层 DiT」共 49 步连续回报，显存不足或超大图仍自动回退 1024 px 分块。设置页高级参数说明同步注明整图 VAE 策略。
 
 **v1.7.17** 将 **Kandinsky 轻量版（Flash 2B）**替换为官方 **Kandinsky-ImageSR-2.0-INT8-ConvRot（4B INT8 ConvRot）**，与 ComfyUI 模板使用的量化模型一致：模型中心卡片、工作台模型按钮、设置页说明与关于卡片统一更名为「Kandinsky INT8」，成品命名使用 `原图文件名_KandinskyINT8_<倍率>`；下载器支持同一模型混合下载「基础 4B 仓库的配置 / VAE」与「INT8 ConvRot 仓库的量化 DiT 权重」，5 个文件固定 SHA-256 校验，ModelScope 与 hf-mirror 线路均已验证；运行时依赖新增 `comfy-kitchen>=0.2.42,<1`，旧版已装运行时会保留 PyTorch 并在首次使用 INT8 模型时自动补装该量化组件；推理进程识别 ConvRot 权重后走 `load_quantized_pipeline`，保留 1× / 2× / 4×、重建强度、切块重叠与图块进度回报。升级时旧配置里的 `precision=kandinsky_flash` 与倍率自动迁移到 `kandinsky_int8`，历史成品记录仍按「Kandinsky 轻量版」显示；旧 Flash 模型目录不会被自动删除。实测 384×512→1536×2048 6 个图块推理约 15.6 秒（RTX 5070 Ti，含加载 21.8 秒），画质明显优于 Flash 2B 并接近 4B BF16。
+
+**v1.7.21** 全面统一 `UHDStudio` 命名：GitHub 仓库、本地项目文件夹、安装器文件（`installer\UHDStudio.iss`）、安装包（`UHDStudio-Setup-<版本>.exe`）与源码包（`UHDStudio-<版本>-Source.zip`）、Python 包目录（`src\uhd_studio` / `uhd_studio`）、应用类名、用户数据目录（`%LOCALAPPDATA%\UHDStudio`）以及环境变量前缀（`UHDSTUDIO_*`）全部由旧命名迁移为 `UHDStudio`；模型名称（VOSR 2.0、VOSR2 轻量版/标准版）保持不变。
 
 **v1.7.20** 优化界面拖拽缩放卡顿：Tk 的 `TkTopLevel` / `TkChild` 窗口类此前带有 `CS_HREDRAW | CS_VREDRAW` 重绘标志，拖动窗口边缘时 Windows 会在每一帧重绘全部可见子窗口（界面控件较多的页面达 100–260 个），实测扩宽时帧间隔约 35.5 ms（约 28fps）。现启动时为当前进程清除这两个窗口类的整窗重绘标志，Tk 与 CustomTkinter 仍在控件尺寸变化时正常自绘，拖拽扩宽帧间隔稳定在 16.1 ms（60fps），页面布局仍在松手后一次性重排，不产生残影或黑块。
 

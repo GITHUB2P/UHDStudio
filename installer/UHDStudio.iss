@@ -1,6 +1,6 @@
 #define MyAppName "超清工坊"
-#define MyAppVersion "1.7.20"
-#define MyAppPublisher "VOSR2 Studio"
+#define MyAppVersion "1.7.21"
+#define MyAppPublisher "UHDStudio"
 #define MyAppExeName "UHDStudio.exe"
 
 [Setup]
@@ -9,7 +9,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-VersionInfoVersion=1.7.20.0
+VersionInfoVersion=1.7.21.0
 VersionInfoProductName={#MyAppName}
 VersionInfoDescription={#MyAppName} 安装程序
 DefaultDirName={localappdata}\Programs\UHDStudio
@@ -19,7 +19,7 @@ UsePreviousGroup=no
 DisableWelcomePage=no
 PrivilegesRequired=lowest
 OutputDir=..\release
-OutputBaseFilename=VOSR2Studio-Setup-1.7.20
+OutputBaseFilename=UHDStudio-Setup-1.7.21
 SetupIconFile=..\assets\app.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}

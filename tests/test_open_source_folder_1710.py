@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from vosr2_studio.ui.workspace import WorkspacePage  # noqa: E402
+from uhd_studio.ui.workspace import WorkspacePage  # noqa: E402
 
 
 class OpenSourceFolderTests(unittest.TestCase):

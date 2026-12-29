@@ -115,7 +115,7 @@ def cmd_upscale(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="vosr2-studio", description="超清工坊 CLI")
+    parser = argparse.ArgumentParser(prog="uhdstudio", description="超清工坊 CLI")
     parser.add_argument("--data-dir", help="数据目录（默认使用用户数据目录）")
     sub = parser.add_subparsers(dest="command", required=True)
 

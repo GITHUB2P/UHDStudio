@@ -23,9 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from vosr2_studio import __version__  # noqa: E402
-from vosr2_studio import i18n  # noqa: E402
-from vosr2_studio.config import (  # noqa: E402
+from uhd_studio import __version__  # noqa: E402
+from uhd_studio import i18n  # noqa: E402
+from uhd_studio.config import (  # noqa: E402
     AppConfig,
     ConfigStore,
     DEFAULT_MODEL_DIR,
@@ -43,14 +43,14 @@ class BuildDirectML1719Tests(unittest.TestCase):
         return (ROOT / relative).read_text(encoding="utf-8")
 
     def test_version_metadata_is_1719(self) -> None:
-        self.assertEqual(__version__, "1.7.20")
-        iss = self._read("installer/VOSR2Studio.iss")
+        self.assertEqual(__version__, "1.7.21")
+        iss = self._read("installer/UHDStudio.iss")
         vinfo = self._read("tools/version_info.txt")
-        self.assertIn('MyAppVersion "1.7.20"', iss)
-        self.assertIn("VersionInfoVersion=1.7.20.0", iss)
-        self.assertIn("OutputBaseFilename=VOSR2Studio-Setup-1.7.20", iss)
-        self.assertIn("StringStruct('FileVersion', '1.7.20.0')", vinfo)
-        self.assertIn("StringStruct('ProductVersion', '1.7.20')", vinfo)
+        self.assertIn('MyAppVersion "1.7.21"', iss)
+        self.assertIn("VersionInfoVersion=1.7.21.0", iss)
+        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.21", iss)
+        self.assertIn("StringStruct('FileVersion', '1.7.21.0')", vinfo)
+        self.assertIn("StringStruct('ProductVersion', '1.7.21')", vinfo)
         self.assertIn("filevers=(1, 7, 20, 0)", vinfo)
         self.assertIn("prodvers=(1, 7, 20, 0)", vinfo)
 
@@ -191,8 +191,8 @@ class I18n1719Tests(unittest.TestCase):
         allowed_untranslated = {"超清工坊"}  # brand name stays Chinese in both locales
         checked = 0
         missing: list[tuple[str, int, str]] = []
-        targets = list(SRC.joinpath("vosr2_studio").glob("*.py")) + list(
-            SRC.joinpath("vosr2_studio", "ui").glob("*.py")
+        targets = list(SRC.joinpath("uhd_studio").glob("*.py")) + list(
+            SRC.joinpath("uhd_studio", "ui").glob("*.py")
         )
         for path in targets:
             if path.name == "i18n.py":
@@ -220,17 +220,17 @@ class I18n1719Tests(unittest.TestCase):
         self.assertGreaterEqual(len(i18n._DYNAMIC_RULES), 110)
 
     def test_language_ui_wiring(self) -> None:
-        settings = (SRC / "vosr2_studio" / "ui" / "settings_page.py").read_text(
+        settings = (SRC / "uhd_studio" / "ui" / "settings_page.py").read_text(
             encoding="utf-8"
         )
-        app = (SRC / "vosr2_studio" / "ui" / "app.py").read_text(encoding="utf-8")
+        app = (SRC / "uhd_studio" / "ui" / "app.py").read_text(encoding="utf-8")
         self.assertIn('values=[LANGUAGE_LABELS["zh"], LANGUAGE_LABELS["en"]]', settings)
         self.assertIn("def _on_language_change", settings)
         self.assertIn("self.app.store.set(language=key)", settings)
         self.assertIn("self.app.restart_app()", settings)
         self.assertIn("set_language(self.config.language)", app)
         # Restarting from source must relaunch the module, not a bare REPL.
-        self.assertIn('"-m", "vosr2_studio"', app)
+        self.assertIn('"-m", "uhd_studio"', app)
         self.assertIn('env["PYTHONPATH"]', app)
 
 

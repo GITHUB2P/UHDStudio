@@ -18,9 +18,9 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from vosr2_studio import ai_runtime, downloader as dl  # noqa: E402
-from vosr2_studio.config import AppConfig  # noqa: E402
-from vosr2_studio.registry import (  # noqa: E402
+from uhd_studio import ai_runtime, downloader as dl  # noqa: E402
+from uhd_studio.config import AppConfig  # noqa: E402
+from uhd_studio.registry import (  # noqa: E402
     AI_MODEL_ORDER,
     MODELS,
     MODEL_ORDER,
@@ -29,8 +29,8 @@ from vosr2_studio.registry import (  # noqa: E402
     repo_download_path,
     scales_for,
 )
-from vosr2_studio.ui.app import VOSR2Studio  # noqa: E402
-from vosr2_studio.ui.preview import ComparePreview  # noqa: E402
+from uhd_studio.ui.app import UHDStudio  # noqa: E402
+from uhd_studio.ui.preview import ComparePreview  # noqa: E402
 
 
 class Int8RegistryTests(unittest.TestCase):
@@ -223,20 +223,20 @@ class Int8ConfigAndUiTests(unittest.TestCase):
                 output_format="jpg",
             )
             app = SimpleNamespace(store=SimpleNamespace(config=config))
-            path = VOSR2Studio._unique_output_path(app, source, 4, "kandinsky_int8")
+            path = UHDStudio._unique_output_path(app, source, 4, "kandinsky_int8")
             self.assertEqual(path.name, "街景 (1)_KandinskyINT8_4x.jpg")
 
         self.assertEqual(
-            VOSR2Studio.product_caption({"precision": "kandinsky_int8", "scale": 2}),
+            UHDStudio.product_caption({"precision": "kandinsky_int8", "scale": 2}),
             "Kandinsky INT8 2×",
         )
         # Historical Flash records keep their original label.
         self.assertEqual(
-            VOSR2Studio.product_caption({"precision": "kandinsky_flash", "scale": 2}),
+            UHDStudio.product_caption({"precision": "kandinsky_flash", "scale": 2}),
             "Kandinsky 轻量版 2×",
         )
         self.assertEqual(
-            VOSR2Studio.product_caption({"precision": "kandinsky", "scale": 4}),
+            UHDStudio.product_caption({"precision": "kandinsky", "scale": 4}),
             "Kandinsky SR 2.0 4×",
         )
 
@@ -266,12 +266,12 @@ class Int8ConfigAndUiTests(unittest.TestCase):
         )
         for precision in ("kandinsky", "kandinsky_int8"):
             task = {"precision": precision}
-            VOSR2Studio._apply_ai_tuning(app, task)  # type: ignore[arg-type]
+            UHDStudio._apply_ai_tuning(app, task)  # type: ignore[arg-type]
             self.assertEqual(task["creativity"], 6)
             self.assertEqual(task["tile_size"], 1024)
             self.assertEqual(task["overlap"], 0.35)
         classic = {"precision": "realesrgan"}
-        VOSR2Studio._apply_ai_tuning(app, classic)  # type: ignore[arg-type]
+        UHDStudio._apply_ai_tuning(app, classic)  # type: ignore[arg-type]
         self.assertNotIn("creativity", classic)
 
 

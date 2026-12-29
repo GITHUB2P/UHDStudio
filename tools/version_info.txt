@@ -14,14 +14,14 @@ VSVersionInfo(
       [
         StringTable(
           '080404B0',
-          [StringStruct('CompanyName', 'VOSR2 Studio'),
+          [StringStruct('CompanyName', 'UHDStudio'),
            StringStruct('FileDescription', '超清工坊 - 本地图片超分辨率'),
-           StringStruct('FileVersion', '1.7.20.0'),
+           StringStruct('FileVersion', '1.7.21.0'),
            StringStruct('InternalName', 'UHDStudio'),
-           StringStruct('LegalCopyright', 'Copyright (c) 2026 VOSR2 Studio contributors'),
+           StringStruct('LegalCopyright', 'Copyright (c) 2026 UHDStudio contributors'),
            StringStruct('OriginalFilename', 'UHDStudio.exe'),
            StringStruct('ProductName', '超清工坊'),
-           StringStruct('ProductVersion', '1.7.20')])
+           StringStruct('ProductVersion', '1.7.21')])
       ]
     ),
     VarFileInfo([VarStruct('Translation', [2052, 1200])])

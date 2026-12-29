@@ -14,9 +14,9 @@ from unittest import mock
 import numpy as np
 from PIL import Image
 
-from vosr2_studio import downloader as dl
-from vosr2_studio import inference as inf
-from vosr2_studio.registry import (
+from uhd_studio import downloader as dl
+from uhd_studio import inference as inf
+from uhd_studio.registry import (
     CLASSIC_MODEL_ORDER,
     MODEL_ORDER,
     MODELS,
@@ -28,7 +28,7 @@ from vosr2_studio.registry import (
     scales_for,
     supports_scale,
 )
-from vosr2_studio.task_store import TaskStore, new_task_dict
+from uhd_studio.task_store import TaskStore, new_task_dict
 
 
 class ClassicRegistryTests(unittest.TestCase):
@@ -201,7 +201,7 @@ class ScaleConfigTests(unittest.TestCase):
         shutil.rmtree(self.temp, ignore_errors=True)
 
     def test_config_remembers_scale_per_model_and_validates(self) -> None:
-        from vosr2_studio.config import ConfigStore
+        from uhd_studio.config import ConfigStore
 
         home = self.temp / "home"
         home.mkdir()

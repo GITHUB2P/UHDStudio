@@ -1,7 +1,7 @@
 """Create the release source archive next to the installer.
 
 Usage: python tools/package_source.py
-Output: release/VOSR2Studio-<version>-Source.zip
+Output: release/UHDStudio-<version>-Source.zip
 """
 
 from __future__ import annotations
@@ -23,11 +23,11 @@ EXCLUDED_DIRS = {
     ".mypy_cache",
 }
 EXCLUDED_SUFFIXES = {".pyc", ".pyo", ".spec"}
-ARCHIVE_PREFIX = "VOSR2-Studio"
+ARCHIVE_PREFIX = "UHDStudio"
 
 
 def app_version() -> str:
-    text = (ROOT / "src" / "vosr2_studio" / "__init__.py").read_text(encoding="utf-8")
+    text = (ROOT / "src" / "uhd_studio" / "__init__.py").read_text(encoding="utf-8")
     match = re.search(r'__version__\s*=\s*["\']([^"\']+)["\']', text)
     if not match:
         raise SystemExit("Unable to determine __version__")
@@ -49,7 +49,7 @@ def main() -> None:
     version = app_version()
     release_dir = ROOT / "release"
     release_dir.mkdir(parents=True, exist_ok=True)
-    target = release_dir / f"VOSR2Studio-{version}-Source.zip"
+    target = release_dir / f"UHDStudio-{version}-Source.zip"
     if target.exists():
         target.unlink()
     files = sorted(p for p in ROOT.rglob("*") if should_include(p))

@@ -82,7 +82,7 @@ class _CudaRuntimeFinder(importlib.abc.MetaPathFinder):
 
 def default_runtime_dir() -> Path:
     """Return the CUDA component directory for the running application."""
-    override = os.environ.get("VOSR2_CUDA_RUNTIME", "").strip()
+    override = os.environ.get("UHDSTUDIO_CUDA_RUNTIME", "").strip()
     if override:
         return Path(override)
     if getattr(sys, "frozen", False):

@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from vosr2_studio.ui.app import VOSR2Studio  # noqa: E402
+from uhd_studio.ui.app import UHDStudio  # noqa: E402
 
 
 class OutputNamingTests(unittest.TestCase):
@@ -30,7 +30,7 @@ class OutputNamingTests(unittest.TestCase):
     def _name(self, stem: str, scale: int, precision: str) -> str:
         source = self.root / f"{stem}.png"
         source.write_bytes(b"x")
-        path = VOSR2Studio._unique_output_path(self.app, source, scale, precision)
+        path = UHDStudio._unique_output_path(self.app, source, scale, precision)
         path.write_bytes(b"out")
         return path.name
 

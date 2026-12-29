@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from vosr2_studio import single_instance  # noqa: E402
+from uhd_studio import single_instance  # noqa: E402
 
 
 @unittest.skipUnless(os.name == "nt", "Windows named mutex")
@@ -28,7 +28,7 @@ class SingleInstanceTests(unittest.TestCase):
     def test_missing_window_is_not_activated(self) -> None:
         self.assertFalse(
             single_instance.activate_existing_window(
-                "VOSR2 不存在窗口标题", timeout=0.4
+                "UHDStudio 不存在窗口标题", timeout=0.4
             )
         )
 

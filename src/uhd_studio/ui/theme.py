@@ -6,7 +6,7 @@ taken from the app's own dark screenshot - near-black navy surfaces, layered
 panels and a mint accent with a deep-teal selection fill.
 
 The active palette is resolved once at import time from ``theme`` in
-config.json (or the ``VOSR2_STUDIO_THEME`` environment variable), because Tk
+config.json (or the ``UHDSTUDIO_THEME`` environment variable), because Tk
 cannot repaint a live widget tree: switching the theme in Settings writes the
 file and asks the user to reopen the app. Every colour used anywhere in the UI
 is a module-level name from this file, so neither palette leaves inline hex
@@ -135,11 +135,11 @@ def _stored_theme() -> str:
     file is read directly instead. Any problem falls back to the light theme.
     """
     try:
-        home = os.environ.get("VOSR2_STUDIO_HOME")
+        home = os.environ.get("UHDSTUDIO_HOME")
         if home:
             base = Path(home)
         else:
-            base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share") / "VOSR2Studio"
+            base = Path(os.environ.get("LOCALAPPDATA") or Path.home() / ".local" / "share") / "UHDStudio"
         data = json.loads((base / "config.json").read_text(encoding="utf-8-sig"))
         name = data.get("theme")
     except Exception:
@@ -147,7 +147,7 @@ def _stored_theme() -> str:
     return name if name in PALETTES else "light"
 
 
-THEME_NAME = os.environ.get("VOSR2_STUDIO_THEME") or _stored_theme()
+THEME_NAME = os.environ.get("UHDSTUDIO_THEME") or _stored_theme()
 if THEME_NAME not in PALETTES:
     THEME_NAME = "light"
 DARK_MODE = THEME_NAME == "dark"

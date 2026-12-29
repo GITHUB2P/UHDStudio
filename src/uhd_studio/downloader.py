@@ -153,7 +153,7 @@ def _merge_session() -> requests.Session:
     session.mount("http://", adapter)
     session.headers.update(
         {
-            "User-Agent": "VOSR2Studio/1.0 (+local image super-resolution)",
+            "User-Agent": "UHDStudio/1.0 (+local image super-resolution)",
             "Accept-Encoding": "identity",
         }
     )

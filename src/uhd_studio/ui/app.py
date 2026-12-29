@@ -120,16 +120,16 @@ NAV_ITEMS: List[Tuple[str, str, str]] = [
 ]
 
 _PERF_T0 = time.perf_counter()
-_PERF_ENABLED = os.environ.get("VOSR2_PERF") == "1"
+_PERF_ENABLED = os.environ.get("UHDSTUDIO_PERF") == "1"
 
 
 def perf_mark(label: str) -> None:
-    """Opt-in timing trace (set VOSR2_PERF=1) for diagnosing slow machines."""
+    """Opt-in timing trace (set UHDSTUDIO_PERF=1) for diagnosing slow machines."""
     if not _PERF_ENABLED:
         return
     try:
         line = f"{(time.perf_counter() - _PERF_T0) * 1000:8.1f} ms  {label}\n"
-        with open(Path(os.environ.get("VOSR2_PERF_FILE", Path.home() / "vosr2_perf.log")), "a", encoding="utf-8") as handle:
+        with open(Path(os.environ.get("UHDSTUDIO_PERF_FILE", Path.home() / "uhdstudio_perf.log")), "a", encoding="utf-8") as handle:
             handle.write(line)
     except Exception:
         pass
@@ -151,7 +151,7 @@ def oriented_image_size(path: Path | str) -> Tuple[int, int]:
     return int(width), int(height)
 
 
-class VOSR2Studio(ctk.CTk, TkinterDnD.DnDWrapper if TkinterDnD is not None else object):
+class UHDStudio(ctk.CTk, TkinterDnD.DnDWrapper if TkinterDnD is not None else object):
     def __init__(
         self,
         home: Optional[str | Path] = None,
@@ -712,10 +712,10 @@ class VOSR2Studio(ctk.CTk, TkinterDnD.DnDWrapper if TkinterDnD is not None else 
         if getattr(sys, "frozen", False):
             args = [sys.executable, *sys.argv[1:]]
         else:
-            # Running from source (``python -m vosr2_studio``): a bare Python
+            # Running from source (``python -m uhd_studio``): a bare Python
             # executable would open a REPL instead of the app, so relaunch the
             # module with the source tree on PYTHONPATH.
-            args = [sys.executable, "-m", "vosr2_studio", *sys.argv[1:]]
+            args = [sys.executable, "-m", "uhd_studio", *sys.argv[1:]]
             src_dir = str(Path(__file__).resolve().parents[2])
             existing = env.get("PYTHONPATH", "")
             env["PYTHONPATH"] = src_dir + (os.pathsep + existing if existing else "")
@@ -2004,7 +2004,7 @@ class VOSR2Studio(ctk.CTk, TkinterDnD.DnDWrapper if TkinterDnD is not None else 
     def _worker_loop_command(self) -> List[str]:
         if getattr(sys, "frozen", False):
             return [sys.executable, "--worker-loop"]
-        return [sys.executable, "-m", "vosr2_studio", "--worker-loop"]
+        return [sys.executable, "-m", "uhd_studio", "--worker-loop"]
 
     def _unique_output_path(self, input_path: Path, scale: int, precision: str = "int4") -> Path:
         folder = output_folder_for(self.store.config, input_path)
@@ -2780,7 +2780,7 @@ class VOSR2Studio(ctk.CTk, TkinterDnD.DnDWrapper if TkinterDnD is not None else 
 
 def run_app(home: Optional[str | Path] = None, initial_page: str = "workspace") -> int:
     try:
-        app = VOSR2Studio(home=home, initial_page=initial_page)
+        app = UHDStudio(home=home, initial_page=initial_page)
     except Exception as exc:  # pragma: no cover - startup guard
         try:
             root = tk.Tk()

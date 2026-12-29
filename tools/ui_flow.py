@@ -12,10 +12,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from PIL import ImageGrab
 
-from vosr2_studio.ui.app import VOSR2Studio
+from uhd_studio.ui.app import UHDStudio
 
 
-def capture(app: VOSR2Studio, path: Path) -> None:
+def capture(app: UHDStudio, path: Path) -> None:
     app.update_idletasks()
     app.update()
     image = ImageGrab.grab(window=int(app.wm_frame(), 16))
@@ -33,7 +33,7 @@ def main() -> None:
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    app = VOSR2Studio(home=args.data_dir, initial_page="workspace")
+    app = UHDStudio(home=args.data_dir, initial_page="workspace")
     app.title("超清工坊 · QA")
     state = {"start": 0.0, "progress_shot": False, "finished": False}
 

@@ -356,7 +356,7 @@ class ComparePreview(ctk.CTkFrame):
             model = "Real-ESRGAN"
         elif "_ultrasharpv2_" in name:
             model = "UltraSharp V2"
-        elif "_vosr2_" in name:
+        elif "_uhdstudio_" in name:
             model = "VOSR2"
         else:
             model = ""

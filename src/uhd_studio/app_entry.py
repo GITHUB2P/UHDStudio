@@ -22,7 +22,7 @@ def main(argv: list[str] | None = None) -> int:
         from .cli import cli_main
 
         return cli_main(args[1:])
-    parser = argparse.ArgumentParser(prog="vosr2-studio", description=APP_NAME)
+    parser = argparse.ArgumentParser(prog="uhdstudio", description=APP_NAME)
     parser.add_argument("--data-dir", help="自定义用户数据目录（便携模式）")
     parser.add_argument("--page", choices=["workspace", "queue", "models", "history", "settings"], default="workspace")
     parser.add_argument("--version", action="store_true")

@@ -342,7 +342,7 @@ class CudaRuntimeDownloader:
         if session is None:
             session = _merge_session()
             try:
-                session.headers["User-Agent"] = "VOSR2Studio/1.4 (+cuda-runtime-installer)"
+                session.headers["User-Agent"] = "UHDStudio/1.4 (+cuda-runtime-installer)"
             except Exception:
                 pass
             self._thread_local.session = session

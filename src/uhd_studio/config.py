@@ -18,11 +18,11 @@ from .registry import MODELS, canonical_model_key, normalise_scale
 def data_home(override: Optional[str | Path] = None) -> Path:
     if override:
         path = Path(override)
-    elif os.environ.get("VOSR2_STUDIO_HOME"):
-        path = Path(os.environ["VOSR2_STUDIO_HOME"])
+    elif os.environ.get("UHDSTUDIO_HOME"):
+        path = Path(os.environ["UHDSTUDIO_HOME"])
     else:
         base = os.environ.get("LOCALAPPDATA") or str(Path.home() / ".local" / "share")
-        path = Path(base) / "VOSR2Studio"
+        path = Path(base) / "UHDStudio"
     path.mkdir(parents=True, exist_ok=True)
     return path
 

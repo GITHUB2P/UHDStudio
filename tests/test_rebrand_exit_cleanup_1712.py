@@ -11,21 +11,21 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from vosr2_studio import APP_NAME, __version__  # noqa: E402
-from vosr2_studio.task_store import split_finished_tasks  # noqa: E402
-from vosr2_studio.ui.app import VOSR2Studio  # noqa: E402
+from uhd_studio import APP_NAME, __version__  # noqa: E402
+from uhd_studio.task_store import split_finished_tasks  # noqa: E402
+from uhd_studio.ui.app import UHDStudio  # noqa: E402
 
 
 class RebrandTests(unittest.TestCase):
     def test_app_name_and_version(self) -> None:
         self.assertEqual(APP_NAME, "超清工坊")
-        self.assertEqual(__version__, "1.7.20")
+        self.assertEqual(__version__, "1.7.21")
 
     def test_about_card_lists_all_models_and_free_notice(self) -> None:
         source = (
             Path(__file__).resolve().parents[1]
             / "src"
-            / "vosr2_studio"
+            / "uhd_studio"
             / "ui"
             / "settings_page.py"
         ).read_text(encoding="utf-8")
@@ -71,7 +71,7 @@ class ExitCleanupTests(unittest.TestCase):
         self._tmp.cleanup()
 
     def _make_app(self, restart_args=None):
-        app = VOSR2Studio.__new__(VOSR2Studio)
+        app = UHDStudio.__new__(UHDStudio)
         app._closing = False
         app.processing = False
         app.download_state = None
@@ -108,8 +108,8 @@ class ExitCleanupTests(unittest.TestCase):
 
     def test_theme_restart_keeps_finished_tasks(self) -> None:
         app = self._make_app()
-        with mock.patch("vosr2_studio.ui.app.subprocess.Popen") as popen:
-            app._on_close(restart_args=["python", "-m", "vosr2_studio"])
+        with mock.patch("uhd_studio.ui.app.subprocess.Popen") as popen:
+            app._on_close(restart_args=["python", "-m", "uhd_studio"])
         popen.assert_called_once()
         self.assertEqual([t["id"] for t in app.tasks], ["q", "d", "f"])
         self.assertTrue(self.finished_thumb.exists())

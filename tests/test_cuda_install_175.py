@@ -14,7 +14,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from vosr2_studio import cuda_downloader  # noqa: E402
+from uhd_studio import cuda_downloader  # noqa: E402
 
 GENERIC_READ = 0x80000000
 OPEN_EXISTING = 3
@@ -52,7 +52,7 @@ def _lock_directory(path: Path):
 @unittest.skipUnless(os.name == "nt", "Windows directory handles")
 class CudaInstallFallbackTests(unittest.TestCase):
     def setUp(self) -> None:
-        self.root = Path(tempfile.mkdtemp(prefix="vosr2_cuda_install_"))
+        self.root = Path(tempfile.mkdtemp(prefix="uhdstudio_cuda_install_"))
         self.addCleanup(shutil.rmtree, self.root, True)
         self.runtime = self.root / "cuda_runtime"
         self.staging = self.root / ".cuda_download" / "staging"

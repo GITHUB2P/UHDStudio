@@ -5,8 +5,8 @@ from __future__ import annotations
 import importlib.util
 import unittest
 
-from vosr2_studio import ai_runtime
-from vosr2_studio.config import AppConfig
+from uhd_studio import ai_runtime
+from uhd_studio.config import AppConfig
 
 
 def _load_runner():

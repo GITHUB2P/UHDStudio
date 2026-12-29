@@ -19,7 +19,7 @@ _PATCHED = False
 
 def _skip_forced_flush(cls) -> None:
     original = cls._draw
-    if getattr(original, "_vosr2_patched", False):
+    if getattr(original, "_uhdstudio_patched", False):
         return
 
     def _draw(self, *args, **kwargs):  # type: ignore[no-untyped-def]
@@ -33,7 +33,7 @@ def _skip_forced_flush(cls) -> None:
         finally:
             canvas.update_idletasks = real  # type: ignore[assignment]
 
-    _draw._vosr2_patched = True  # type: ignore[attr-defined]
+    _draw._uhdstudio_patched = True  # type: ignore[attr-defined]
     cls._draw = _draw
 
 

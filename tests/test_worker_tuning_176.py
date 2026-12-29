@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from vosr2_studio.worker import _call_upscale  # noqa: E402
+from uhd_studio.worker import _call_upscale  # noqa: E402
 
 
 class _OnnxEngine:

@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np
 from PIL import Image
 
-from vosr2_studio import downloader as dl
-from vosr2_studio.inference import (
+from uhd_studio import downloader as dl
+from uhd_studio.inference import (
     SUPPORTED_SCALES,
     VOSR2Engine,
     feather_weight,
@@ -27,8 +27,8 @@ from vosr2_studio.inference import (
     reflect_pad_to_min,
     tile_positions,
 )
-from vosr2_studio.registry import MODELS, Mirror, ModelFile, ModelSpec, human_bytes, human_eta, human_speed
-from vosr2_studio.task_store import TaskStore, new_task_dict
+from uhd_studio.registry import MODELS, Mirror, ModelFile, ModelSpec, human_bytes, human_eta, human_speed
+from uhd_studio.task_store import TaskStore, new_task_dict
 
 
 class TileMathTests(unittest.TestCase):

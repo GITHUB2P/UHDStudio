@@ -8,8 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from vosr2_studio import ai_runtime, downloader as dl
-from vosr2_studio.registry import (
+from uhd_studio import ai_runtime, downloader as dl
+from uhd_studio.registry import (
     AI_MODEL_ORDER,
     MODELS,
     MODEL_ORDER,

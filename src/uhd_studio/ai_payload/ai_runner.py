@@ -372,7 +372,7 @@ def run_job(command: dict, pipe):
 
 def main() -> int:
     global PIPE
-    device = os.environ.get("VOSR2_AI_DEVICE", "cuda")
+    device = os.environ.get("UHDSTUDIO_AI_DEVICE", "cuda")
     pipe = None
     model_dir = None
 

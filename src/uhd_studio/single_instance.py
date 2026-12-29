@@ -8,7 +8,7 @@ import time
 from ctypes import wintypes
 from typing import Optional
 
-MUTEX_NAME = r"Local\VOSR2Studio.SingleInstance"
+MUTEX_NAME = r"Local\UHDStudio.SingleInstance"
 ERROR_ALREADY_EXISTS = 183
 
 SW_SHOW = 5

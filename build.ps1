@@ -1,5 +1,5 @@
 param(
-    [string]$Python = $env:VOSR2_PYTHON,
+    [string]$Python = $env:UHDSTUDIO_PYTHON,
     [switch]$Clean,
     [string]$WorkDir = "",
     [string]$DistDir = ""
@@ -57,7 +57,7 @@ $pyiArgs = @(
     "--distpath", $DistDir,
     "--specpath", $WorkDir,
     "--add-data", "$root\assets;assets",
-    "--add-data", "$root\src\vosr2_studio\ai_payload;kandinsky_payload",
+    "--add-data", "$root\src\uhd_studio\ai_payload;kandinsky_payload",
     "--collect-all", "customtkinter",
     "--collect-all", "tkinterdnd2",
     "--collect-all", "onnxruntime",
@@ -95,4 +95,4 @@ if (Test-Path "$root\docs") {
 & $Python "$root\tools\package_source.py"
 if ($LASTEXITCODE -ne 0) { throw "Source packaging failed" }
 Write-Host "Build complete: $dist\UHDStudio.exe"
-Write-Host "Source archive: $root\release\VOSR2Studio-<version>-Source.zip"
+Write-Host "Source archive: $root\release\UHDStudio-<version>-Source.zip"

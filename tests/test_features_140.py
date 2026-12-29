@@ -19,11 +19,11 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from PIL import Image
 
-from vosr2_studio import cuda_downloader as cd
-from vosr2_studio import cuda_runtime as cr
-from vosr2_studio.config import AppConfig, ConfigStore, output_folder_for
-from vosr2_studio.downloader import ChecksumError, DownloadCancelled
-from vosr2_studio.export import (
+from uhd_studio import cuda_downloader as cd
+from uhd_studio import cuda_runtime as cr
+from uhd_studio.config import AppConfig, ConfigStore, output_folder_for
+from uhd_studio.downloader import ChecksumError, DownloadCancelled
+from uhd_studio.export import (
     format_label,
     normalize_output_format,
     output_extension,
@@ -31,7 +31,7 @@ from vosr2_studio.export import (
 )
 
 # Keep large temporary trees off the small system drive when possible.
-TEMP_ROOT = Path(r"D:\VOSR2StudioRuntime\tests_tmp")
+TEMP_ROOT = Path(r"D:\UHDStudioRuntime\tests_tmp")
 TEMP_ROOT.mkdir(parents=True, exist_ok=True)
 
 
@@ -236,14 +236,14 @@ class OutputFormatTests(unittest.TestCase):
 class CudaRuntimeTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = _mkdtemp("vosr-cuda-rt-")
-        self._old_env = os.environ.get("VOSR2_CUDA_RUNTIME")
+        self._old_env = os.environ.get("UHDSTUDIO_CUDA_RUNTIME")
 
     def tearDown(self) -> None:
         cr.deactivate_cuda_runtime()
         if self._old_env is None:
-            os.environ.pop("VOSR2_CUDA_RUNTIME", None)
+            os.environ.pop("UHDSTUDIO_CUDA_RUNTIME", None)
         else:
-            os.environ["VOSR2_CUDA_RUNTIME"] = self._old_env
+            os.environ["UHDSTUDIO_CUDA_RUNTIME"] = self._old_env
         shutil.rmtree(self.temp, ignore_errors=True)
 
     def _make_fake_runtime(self, root: Path) -> None:
@@ -279,13 +279,13 @@ class CudaRuntimeTests(unittest.TestCase):
 
     def test_default_dir_honours_env_override(self) -> None:
         runtime = self.temp / "custom_runtime"
-        os.environ["VOSR2_CUDA_RUNTIME"] = str(runtime)
+        os.environ["UHDSTUDIO_CUDA_RUNTIME"] = str(runtime)
         self.assertEqual(cr.default_runtime_dir(), runtime)
 
     def test_activate_resolves_onnxruntime_from_component(self) -> None:
         runtime = self.temp / "cuda_runtime"
         self._make_fake_runtime(runtime)
-        os.environ["VOSR2_CUDA_RUNTIME"] = str(runtime)
+        os.environ["UHDSTUDIO_CUDA_RUNTIME"] = str(runtime)
         sys.modules.pop("onnxruntime", None)
         (runtime / "onnxruntime" / "capi" / "submod.py").write_text(
             "VALUE = 'from-component'\n", encoding="utf-8"

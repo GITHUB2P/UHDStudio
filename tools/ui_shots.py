@@ -16,10 +16,10 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from PIL import ImageGrab
 
-from vosr2_studio.ui.app import VOSR2Studio
+from uhd_studio.ui.app import UHDStudio
 
 
-def capture(app: VOSR2Studio, path: Path) -> None:
+def capture(app: UHDStudio, path: Path) -> None:
     app.update_idletasks()
     app.update()
     hwnd = int(app.wm_frame(), 16)
@@ -29,7 +29,7 @@ def capture(app: VOSR2Studio, path: Path) -> None:
     print(f"saved {path} {image.size}")
 
 
-def simple(app: VOSR2Studio, out: Path, scenario: str) -> None:
+def simple(app: UHDStudio, out: Path, scenario: str) -> None:
     if scenario == "models":
         app.navigate("models")
         app.after(900, lambda: (capture(app, out / "shot-models.png"), app.destroy()))
@@ -53,7 +53,7 @@ def main() -> None:
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    app = VOSR2Studio(home=args.data_dir, initial_page="workspace")
+    app = UHDStudio(home=args.data_dir, initial_page="workspace")
     app.title("超清工坊 · QA")
     simple(app, out, args.scenario)
     app.mainloop()

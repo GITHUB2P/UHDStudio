@@ -1,4 +1,4 @@
-"""Regression tests for 1.7.20: smooth window dragging without Tk repaint storm.
+"""Regression tests for 1.7.21: smooth window dragging without Tk repaint storm.
 
 Tk registers its ``TkTopLevel`` and ``TkChild`` window classes with
 ``CS_HREDRAW | CS_VREDRAW``.  On Windows a single top-level resize then
@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from vosr2_studio import __version__  # noqa: E402
-from vosr2_studio.ui.winui import disable_tk_class_resize_redraw  # noqa: E402
+from uhd_studio import __version__  # noqa: E402
+from uhd_studio.ui.winui import disable_tk_class_resize_redraw  # noqa: E402
 
 
 class ResizeRedrawSourceTests(unittest.TestCase):
@@ -26,17 +26,17 @@ class ResizeRedrawSourceTests(unittest.TestCase):
         return (ROOT / relative).read_text(encoding="utf-8")
 
     def test_version_and_release_note(self) -> None:
-        self.assertEqual(__version__, "1.7.20")
+        self.assertEqual(__version__, "1.7.21")
         self.assertIn("**v1.7.20**", self._read("README.md"))
-        iss = self._read("installer/VOSR2Studio.iss")
+        iss = self._read("installer/UHDStudio.iss")
         vinfo = self._read("tools/version_info.txt")
-        self.assertIn('MyAppVersion "1.7.20"', iss)
-        self.assertIn("OutputBaseFilename=VOSR2Studio-Setup-1.7.20", iss)
-        self.assertIn("StringStruct('FileVersion', '1.7.20.0')", vinfo)
+        self.assertIn('MyAppVersion "1.7.21"', iss)
+        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.21", iss)
+        self.assertIn("StringStruct('FileVersion', '1.7.21.0')", vinfo)
 
     def test_startup_clears_tk_class_redraw_flags(self) -> None:
-        app = self._read("src/vosr2_studio/ui/app.py")
-        winui = self._read("src/vosr2_studio/ui/winui.py")
+        app = self._read("src/uhd_studio/ui/app.py")
+        winui = self._read("src/uhd_studio/ui/winui.py")
         self.assertIn("disable_tk_class_resize_redraw", app)
         self.assertIn("disable_tk_class_resize_redraw(self)", app)
         self.assertIn("GCL_STYLE = -26", winui)

@@ -12,7 +12,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from vosr2_studio import ai_runtime, __version__  # noqa: E402
+from uhd_studio import ai_runtime, __version__  # noqa: E402
 
 
 class FlashQualitySourceTests(unittest.TestCase):
@@ -24,7 +24,7 @@ class FlashQualitySourceTests(unittest.TestCase):
         self.runner_src = (self.payload / "ai_runner.py").read_text(encoding="utf-8")
 
     def test_version_and_release_note(self) -> None:
-        self.assertEqual(__version__, "1.7.20")
+        self.assertEqual(__version__, "1.7.21")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("**v1.7.16**", readme)
         self.assertIn("整图 VAE 直通", readme)
