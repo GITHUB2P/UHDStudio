@@ -1,0 +1,24 @@
+name: Upload 1.7.22 installer asset
+
+on:
+  push:
+    paths:
+      - .github/workflows/upload-release-1722.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download installer and verify SHA-256
+        run: |
+          curl -fL --retry 5 -o UHDStudio-Setup-1.7.22.exe "https://aka.doubaocdn.com/s/IqxP6Gq3Os"
+          echo "264dc1eda087db079c887d8b0845c11e9ffeb3ffa8bea2ef9a7e34d93f29aaad  UHDStudio-Setup-1.7.22.exe" | sha256sum -c -
+      - name: Upload to v1.7.22 release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: GITHUB2P/UHDStudio
+        run: gh release upload v1.7.22 UHDStudio-Setup-1.7.22.exe --clobber
