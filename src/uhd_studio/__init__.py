@@ -1,12 +1,12 @@
 """UHDStudio - local, privacy-friendly image super-resolution."""
 
-__version__ = "1.7.21"
+__version__ = "1.7.22"
 APP_NAME = "超清工坊"
 APP_SLUG = "UHDStudio"
 
 # The app is designed for 100-megapixel and larger 4x outputs. Pillow's
 # default decompression-bomb guard rejects those images before the previewer
-# can show them, so lift the limit for this local, user-supplied files only.
+# can show them, so lift the limit for these local, user-supplied files only.
 try:
     from PIL import Image as _PILImage
 
