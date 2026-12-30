@@ -9,12 +9,12 @@
 
 ## 下载安装
 
-前往 **[Releases](https://github.com/GITHUB2P/UHDStudio/releases/latest)** 下载最新版本（当前 **v1.7.21**）：
+前往 **[Releases](https://github.com/GITHUB2P/UHDStudio/releases/latest)** 下载最新版本（当前 **v1.7.22**）：
 
 | 文件 | 说明 |
 |---|---|
-| `UHDStudio-Setup-1.7.21.exe` | Windows x64 安装包（推荐），按向导安装 |
-| `UHDStudio-1.7.21-Source.zip` | 对应版本完整源代码 |
+| `UHDStudio-Setup-1.7.22.exe` | Windows x64 安装包（推荐），按向导安装 |
+| `UHDStudio-1.7.22-Source.zip` | 对应版本完整源代码 |
 
 安装后打开桌面或开始菜单中的 **超清工坊**。首次运行请进入「模型中心」下载所需模型权重（安装包不包含模型权重）；软件内自动测速国内镜像与官方源，支持断点续传和 SHA-256 校验。
 
