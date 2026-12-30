@@ -19,7 +19,7 @@ from uhd_studio.ui.app import UHDStudio  # noqa: E402
 class RebrandTests(unittest.TestCase):
     def test_app_name_and_version(self) -> None:
         self.assertEqual(APP_NAME, "超清工坊")
-        self.assertEqual(__version__, "1.7.21")
+        self.assertEqual(__version__, "1.7.22")
 
     def test_about_card_lists_all_models_and_free_notice(self) -> None:
         source = (

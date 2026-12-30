@@ -43,16 +43,16 @@ class BuildDirectML1719Tests(unittest.TestCase):
         return (ROOT / relative).read_text(encoding="utf-8")
 
     def test_version_metadata_is_1719(self) -> None:
-        self.assertEqual(__version__, "1.7.21")
+        self.assertEqual(__version__, "1.7.22")
         iss = self._read("installer/UHDStudio.iss")
         vinfo = self._read("tools/version_info.txt")
-        self.assertIn('MyAppVersion "1.7.21"', iss)
-        self.assertIn("VersionInfoVersion=1.7.21.0", iss)
-        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.21", iss)
-        self.assertIn("StringStruct('FileVersion', '1.7.21.0')", vinfo)
-        self.assertIn("StringStruct('ProductVersion', '1.7.21')", vinfo)
-        self.assertIn("filevers=(1, 7, 20, 0)", vinfo)
-        self.assertIn("prodvers=(1, 7, 20, 0)", vinfo)
+        self.assertIn('MyAppVersion "1.7.22"', iss)
+        self.assertIn("VersionInfoVersion=1.7.22.0", iss)
+        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.22", iss)
+        self.assertIn("StringStruct('FileVersion', '1.7.22.0')", vinfo)
+        self.assertIn("StringStruct('ProductVersion', '1.7.22')", vinfo)
+        self.assertIn("filevers=(1, 7, 22, 0)", vinfo)
+        self.assertIn("prodvers=(1, 7, 22, 0)", vinfo)
 
     def test_build_script_requires_and_verifies_directml_payload(self) -> None:
         script = self._read("build.ps1")

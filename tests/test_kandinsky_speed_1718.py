@@ -24,14 +24,14 @@ class KandinskySpeedTests(unittest.TestCase):
         return (ROOT / relative).read_text(encoding="utf-8")
 
     def test_version_is_1718(self) -> None:
-        self.assertEqual(__version__, "1.7.21")
+        self.assertEqual(__version__, "1.7.22")
         iss = self._read("installer/UHDStudio.iss")
         vinfo = self._read("tools/version_info.txt")
-        self.assertIn('MyAppVersion "1.7.21"', iss)
-        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.21", iss)
-        self.assertIn("VersionInfoVersion=1.7.21.0", iss)
-        self.assertIn("StringStruct('FileVersion', '1.7.21.0')", vinfo)
-        self.assertIn("StringStruct('ProductVersion', '1.7.21')", vinfo)
+        self.assertIn('MyAppVersion "1.7.22"', iss)
+        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.22", iss)
+        self.assertIn("VersionInfoVersion=1.7.22.0", iss)
+        self.assertIn("StringStruct('FileVersion', '1.7.22.0')", vinfo)
+        self.assertIn("StringStruct('ProductVersion', '1.7.22')", vinfo)
 
     def test_convrot_linears_prefer_cuda_with_eager_fallback(self) -> None:
         source = self._read("src/uhd_studio/ai_payload/kandinsky_image_sr/quantization.py")
