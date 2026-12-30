@@ -315,39 +315,33 @@ class AIRuntime:
             self._download_segmented(TORCH_WHL_URL, wheel, progress, 0.10, 0.70, "PyTorch", cancel)
         self._check_cancel(cancel)
         self._emit(progress, "runtime", "正在安装 PyTorch（解压约需 1–2 分钟）…", 0.71)
-        torch_code, torch_out = self._pip(
+        torch_ok, torch_out, torch_mirror = self._pip_with_fallback(
             [str(wheel)],
-            index_url=PYPI_MIRRORS[0],
             progress=progress,
             cancel=cancel,
             start=0.71,
             end=0.76,
             label=f"PyTorch {TORCH_VERSION}",
         )
-        if torch_code != 0:
+        if not torch_ok:
             raise RuntimeError_(
-                "PyTorch 安装失败（需要 NVIDIA 驱动与 CUDA 12.8 版 torch）。\n" + torch_out[-600:]
+                "PyTorch 安装失败（需要 NVIDIA 驱动与 CUDA 12.8 版 torch）。\n" + torch_out[-1200:]
             )
 
         self._check_cancel(cancel)
-        last_error = ""
-        for mirror in PYPI_MIRRORS:
-            self._emit(progress, "runtime", "正在安装扩散模型依赖（diffusers / accelerate）…", 0.74)
-            code, output = self._pip(
-                list(PACKAGES),
-                index_url=mirror,
-                progress=progress,
-                cancel=cancel,
-                start=0.74,
-                end=0.94,
-                label="diffusers",
-            )
-            if code == 0:
-                last_error = ""
-                break
-            last_error = output[-500:]
-        if last_error:
-            raise RuntimeError_("依赖安装失败：\n" + last_error)
+        ordered_mirrors = tuple(dict.fromkeys((torch_mirror, *PYPI_MIRRORS)))
+        self._emit(progress, "runtime", "正在安装扩散模型依赖（diffusers / accelerate）…", 0.76)
+        deps_ok, deps_out, _ = self._pip_with_fallback(
+            list(PACKAGES),
+            mirrors=ordered_mirrors,
+            progress=progress,
+            cancel=cancel,
+            start=0.76,
+            end=0.94,
+            label="diffusers",
+        )
+        if not deps_ok:
+            raise RuntimeError_("依赖安装失败：\n" + deps_out[-1200:])
 
         self._check_cancel(cancel)
         self._emit(progress, "runtime", "正在安装 Kandinsky 推理包…", 0.96)
@@ -481,14 +475,12 @@ class AIRuntime:
         def fetch(index: int, seg_start: int, seg_stop: int) -> None:
             part = parts_dir / f"{index:04d}.part"
             expected = seg_stop - seg_start + 1
+            have = part.stat().st_size if part.is_file() else 0
+            if have >= expected:
+                return
             attempts = 0
             while True:
                 if cancel.is_set():
-                    return
-                have = part.stat().st_size if part.is_file() else 0
-                if have >= expected:
-                    with lock:
-                        counters[index] = expected
                     return
                 attempts += 1
                 if attempts > 40:
@@ -574,6 +566,52 @@ class AIRuntime:
         os.replace(tmp, target)
         shutil.rmtree(parts_dir, ignore_errors=True)
 
+    def _pip_with_fallback(
+        self,
+        packages: list[str],
+        *,
+        progress: Optional[Callable[[RuntimeProgress], None]],
+        cancel: threading.Event,
+        start: float,
+        end: float,
+        label: str,
+        mirrors: Optional[tuple[str, ...]] = None,
+    ) -> tuple[bool, str, str]:
+        """Install packages with automatic mirror failover.
+
+        pip treats an HTTP 403/404 from a package mirror as a fatal client
+        error and never retries it.  A single mirror rejecting one dependency
+        wheel must not abort the whole AI runtime installation, so try every
+        configured mirror and keep the first working one for later steps.
+        """
+        order = tuple(mirrors or PYPI_MIRRORS)
+        errors: list[str] = []
+        last_mirror = order[0] if order else ""
+        for index, mirror in enumerate(order):
+            self._check_cancel(cancel)
+            if index:
+                self._emit(
+                    progress,
+                    "runtime",
+                    f"{label} · 镜像访问失败，正在切换线路重试（{index + 1}/{len(order)}）…",
+                    start,
+                )
+                time.sleep(0.8)
+            code, output = self._pip(
+                packages,
+                index_url=mirror,
+                progress=progress,
+                cancel=cancel,
+                start=start,
+                end=end,
+                label=label,
+            )
+            if code == 0:
+                return True, "", mirror
+            errors.append(f"{mirror}\n{output[-360:]}")
+            last_mirror = mirror
+        return False, "\n".join(errors), last_mirror
+
     def _pip(
         self,
         packages: list[str],
@@ -587,6 +625,7 @@ class AIRuntime:
     ) -> tuple[int, str]:
         env = dict(os.environ)
         env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
+        env["PIP_NO_INPUT"] = "1"
         env["PYTHONIOENCODING"] = "utf-8"
         cache = self.root / "pip-cache"
         env["PIP_CACHE_DIR"] = str(cache)
@@ -595,6 +634,10 @@ class AIRuntime:
             "-m",
             "pip",
             "install",
+            "--disable-pip-version-check",
+            "--no-input",
+            "--timeout",
+            "30",
             "--no-warn-script-location",
             "--progress-bar",
             "off",
