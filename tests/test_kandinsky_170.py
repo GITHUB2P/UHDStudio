@@ -98,10 +98,10 @@ class KandinskyRegistryTests(unittest.TestCase):
 class RuntimeLayoutTests(unittest.TestCase):
     def test_paths_and_install_state(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            runtime = ai_runtime.AIRuntime(Path(tmp) / "ai_runtime")
+            runtime = ai_runtime.AIRuntime(Path(tmp).resolve() / "ai_runtime")
             self.assertFalse(runtime.installed())
             self.assertEqual(runtime.disk_bytes(), 0)
-            self.assertEqual(ai_runtime.runtime_root(Path(tmp) / "models"), Path(tmp) / "ai_runtime")
+            self.assertEqual(ai_runtime.runtime_root(Path(tmp) / "models"), Path(tmp).resolve() / "ai_runtime")
             self.assertTrue(ai_runtime.payload_dir().is_dir())
             self.assertTrue(
                 (ai_runtime.payload_dir() / "kandinsky_image_sr" / "pipeline.py").is_file()

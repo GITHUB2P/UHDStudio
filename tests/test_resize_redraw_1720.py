@@ -1,4 +1,4 @@
-"""Regression tests for 1.7.21: smooth window dragging without Tk repaint storm.
+"""Regression tests for 1.7.22: smooth window dragging without Tk repaint storm.
 
 Tk registers its ``TkTopLevel`` and ``TkChild`` window classes with
 ``CS_HREDRAW | CS_VREDRAW``.  On Windows a single top-level resize then
@@ -26,13 +26,13 @@ class ResizeRedrawSourceTests(unittest.TestCase):
         return (ROOT / relative).read_text(encoding="utf-8")
 
     def test_version_and_release_note(self) -> None:
-        self.assertEqual(__version__, "1.7.21")
+        self.assertEqual(__version__, "1.7.22")
         self.assertIn("**v1.7.20**", self._read("README.md"))
         iss = self._read("installer/UHDStudio.iss")
         vinfo = self._read("tools/version_info.txt")
-        self.assertIn('MyAppVersion "1.7.21"', iss)
-        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.21", iss)
-        self.assertIn("StringStruct('FileVersion', '1.7.21.0')", vinfo)
+        self.assertIn('MyAppVersion "1.7.22"', iss)
+        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.22", iss)
+        self.assertIn("StringStruct('FileVersion', '1.7.22.0')", vinfo)
 
     def test_startup_clears_tk_class_redraw_flags(self) -> None:
         app = self._read("src/uhd_studio/ui/app.py")

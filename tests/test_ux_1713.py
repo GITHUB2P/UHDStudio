@@ -20,7 +20,7 @@ from uhd_studio.ui.preview import ComparePreview  # noqa: E402
 
 class UhdStudioNamingTests(unittest.TestCase):
     def test_version_is_1714(self) -> None:
-        self.assertEqual(__version__, "1.7.21")
+        self.assertEqual(__version__, "1.7.22")
 
     def test_build_script_and_installer_use_uhdstudio(self) -> None:
         build = (ROOT / "build.ps1").read_text(encoding="utf-8")
@@ -32,9 +32,9 @@ class UhdStudioNamingTests(unittest.TestCase):
         self.assertIn('#define MyAppExeName "UHDStudio.exe"', iss)
         self.assertIn(r"DefaultDirName={localappdata}\Programs\UHDStudio", iss)
         self.assertIn(r'Source: "..\dist\UHDStudio\*"', iss)
-        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.21", iss)
+        self.assertIn("OutputBaseFilename=UHDStudio-Setup-1.7.22", iss)
         self.assertIn("'OriginalFilename', 'UHDStudio.exe'", vinfo)
-        self.assertIn("'FileVersion', '1.7.21.0'", vinfo)
+        self.assertIn("'FileVersion', '1.7.22.0'", vinfo)
 
 
 class NavigationSwapTests(unittest.TestCase):
