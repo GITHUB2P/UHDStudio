@@ -475,12 +475,14 @@ class AIRuntime:
         def fetch(index: int, seg_start: int, seg_stop: int) -> None:
             part = parts_dir / f"{index:04d}.part"
             expected = seg_stop - seg_start + 1
-            have = part.stat().st_size if part.is_file() else 0
-            if have >= expected:
-                return
             attempts = 0
             while True:
                 if cancel.is_set():
+                    return
+                have = part.stat().st_size if part.is_file() else 0
+                if have >= expected:
+                    with lock:
+                        counters[index] = expected
                     return
                 attempts += 1
                 if attempts > 40:
